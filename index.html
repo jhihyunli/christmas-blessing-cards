@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聖誕祝福彩虹卡</title>
+<style>
+:root{--ink:#633d2d;--paper:#fffaf0;--red:#b85c4c;--gold:#c99b50}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 15%,#fff5e5,transparent 35%),linear-gradient(145deg,#e9eee9,#f5e6d8);font-family:"Noto Serif TC","Songti TC",serif;color:var(--ink)}
+main{width:min(720px,100%);text-align:center}
+h1{font-size:clamp(26px,5vw,40px);font-weight:600;letter-spacing:.12em;margin:0 0 8px}
+.sub{font-family:Georgia,serif;font-style:italic;letter-spacing:.08em;color:#99745e;margin:0 0 26px}
+.card{position:relative;min-height:390px;padding:42px clamp(22px,6vw,60px) 34px;background:rgba(255,250,240,.96);border:1px solid #ead9bd;border-radius:24px;box-shadow:0 18px 45px #65452a20;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.card:before,.card:after{content:"✦";position:absolute;color:#d9b779;font-size:24px;opacity:.8}
+.card:before{top:22px;left:25px}.card:after{right:25px;bottom:20px}
+.number{font:italic 14px Georgia,serif;color:#a57c4e;margin-bottom:20px}
+.category{font-size:13px;letter-spacing:.12em;color:#a16a55;border:1px solid #e6cdb7;border-radius:30px;padding:7px 15px;margin-bottom:25px}
+.zh{font-size:clamp(22px,4.2vw,32px);line-height:1.65;letter-spacing:.06em;margin:0 0 22px;max-width:560px}
+.rule{width:130px;height:1px;background:var(--gold);margin:0 auto 22px;position:relative}
+.rule:after{content:"❧";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);padding:0 10px;color:var(--gold);font-size:22px}
+.en{font:18px/1.65 Georgia,serif;max-width:540px;color:#765744;margin:0 0 24px}
+.reminder{font-size:14px;color:#9a725d;line-height:1.7;margin:0}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+button{border:0;border-radius:999px;padding:14px 28px;font:inherit;font-size:16px;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:var(--red);color:white;box-shadow:0 7px 18px #9d4d3e35}
+.secondary{background:#fffaf0;color:#805b43;border:1px solid #ddc8a9}
+.count{margin-top:16px;color:#967d69;font-size:12px}
+@media(max-width:480px){.card{min-height:420px;padding-top:36px}.en{font-size:16px}button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <h1>聖誕祝福彩虹卡</h1>
+  <p class="sub">Christmas Blessing Cards</p>
+  <section class="card" aria-live="polite">
+    <div class="number" id="number">A LITTLE GIFT FOR YOU</div>
+    <div class="category" id="category">抽一張專屬於你的祝福</div>
+    <p class="zh" id="zh">願這個聖誕節，為你帶來溫暖、勇氣與新的期待。</p>
+    <div class="rule"></div>
+    <p class="en" id="en">May this Christmas bring you warmth, courage, and new hopes.</p>
+    <p class="reminder" id="reminder">✨ 願你在每個平凡的日子裡，都能遇見美好。</p>
+  </section>
+  <div class="actions">
+    <button class="primary" onclick="draw()">✧ 隨機抽一張祝福卡</button>
+    <button class="secondary" onclick="draw()">再抽一張 ↻</button>
+  </div>
+  <div class="count" id="count">共 50 張祝福 · 每次抽卡都會隨機選出一張</div>
+</main>
+<script>
+const cards = [
+["勇氣 Courage","相信自己，你比想像中更有力量。","Believe in yourself. You are stronger than you think.","今天，勇敢為自己跨出一步。"],
+["勇氣 Courage","不必等到準備好才開始，開始就是最好的時機。","You don't have to be ready to begin. Beginning is what matters.","給自己一個嘗試的機會。"],
+["勇氣 Courage","願你有面對未知的勇氣，也有相信自己的底氣。","May you have the courage to face the unknown and the confidence to trust yourself.","你比自己想的更勇敢。"],
+["勇氣 Courage","害怕也沒關係，勇敢不是沒有恐懼。","It's okay to be afraid. Courage means moving forward anyway.","慢慢走，也是在前進。"],
+["勇氣 Courage","不要因為別人的步伐，忘記自己的方向。","Don't let someone else's pace distract you from your own path.","走自己的路就很好。"],
+["勇氣 Courage","願你勇敢選擇自己真正想要的生活。","May you be brave enough to choose the life you truly want.","你值得為自己做決定。"],
+["勇氣 Courage","每一次突破，都從相信自己開始。","Every breakthrough begins with believing in yourself.","相信自己的可能性。"],
+["勇氣 Courage","即使走得慢，也不要低估堅持的力量。","Never underestimate the power of steady progress.","今天也比昨天更進步一點。"],
+["勇氣 Courage","願你不害怕改變，因為美好的事也在改變中發生。","Embrace change. Beautiful things can happen along the way.","把改變當成新的禮物。"],
+["幸福 Happiness","願你每天都有值得微笑的小事。","May every day bring you a little reason to smile.","幸福藏在平凡的日常裡。"],
+["幸福 Happiness","願你的生活有甜點、有陽光，也有喜歡的人。","May your days be filled with sweets, sunshine, and people you love.","記得享受生活。"],
+["幸福 Happiness","幸福不是擁有所有，而是懂得珍惜已經擁有的。","Happiness isn't having everything. It's appreciating what you have.","今天找一件值得感謝的事。"],
+["幸福 Happiness","願你忙碌之餘，也別忘了好好生活。","May you remember to live well, even on your busiest days.","留一點時間給自己。"],
+["幸福 Happiness","生活不需要每天精彩，平安喜樂也是一種幸福。","Life doesn't have to be extraordinary every day. Peace is happiness too.","允許自己享受平凡。"],
+["幸福 Happiness","願你的心裡常有陽光，眼裡常有美好。","May sunshine fill your heart and beauty fill your eyes.","帶著好心情迎接今天。"],
+["幸福 Happiness","願你遇見的每個小驚喜，都成為珍貴的回憶。","May every little surprise become a precious memory.","保持對生活的期待。"],
+["幸福 Happiness","別忘了，你本身就是值得慶祝的存在。","Never forget: your existence is worth celebrating.","今天也好好肯定自己。"],
+["幸福 Happiness","願你有能力照顧自己，也有餘裕享受人生。","May you care for yourself and have room to enjoy life.","好好生活就是一種成就。"],
+["成長 Growth","你不需要完美，只需要持續成長。","You don't have to be perfect. Just keep growing.","每一步都算數。"],
+["成長 Growth","每一段經歷，都在讓你成為更成熟的自己。","Every experience is shaping you into a wiser version of yourself.","相信時間帶來的養分。"],
+["成長 Growth","允許自己慢慢來，花開有自己的季節。","Give yourself time. Every flower blooms in its own season.","不用急著和別人比較。"],
+["成長 Growth","今天的努力，也許就是明天驚喜的開始。","Today's efforts may be the beginning of tomorrow's surprises.","繼續累積小小的進步。"],
+["成長 Growth","犯錯不是失敗，而是學會新事物的過程。","Mistakes aren't failures. They're part of learning.","對自己多一點耐心。"],
+["成長 Growth","願你一直保有好奇心，探索世界，也探索自己。","May you always stay curious about the world and yourself.","保持學習的熱情。"],
+["成長 Growth","不必成為別人眼中的優秀，成為自己喜歡的模樣就好。","You don't have to be someone else's ideal. Be someone you love.","你的獨特就是你的光。"],
+["成長 Growth","休息不是停滯，而是為下一段旅程充電。","Rest is not falling behind. It's preparing for your next journey.","今天也可以好好休息。"],
+["成長 Growth","願你每一年回頭看，都能感謝當時努力的自己。","May you look back each year and be proud of how far you've come.","別忘了肯定自己的努力。"],
+["成長 Growth","小小的改變，終將累積成不平凡的成果。","Small changes eventually create extraordinary results.","堅持你正在做的好事。"],
+["希望 Hope","願新的一年，帶給你更多值得期待的可能。","May the new year bring you more possibilities to look forward to.","對未來保持期待。"],
+["希望 Hope","即使現在還看不見答案，也請相信一切正在慢慢成形。","Even if you can't see the answers yet, trust that things are falling into place.","給未來一點時間。"],
+["希望 Hope","每一個日出，都是重新開始的機會。","Every sunrise is another chance to begin again.","明天會有新的可能。"],
+["希望 Hope","願你心中有夢，腳下有路，眼前有光。","May you have dreams in your heart, a path beneath your feet, and light ahead.","一步一步靠近理想。"],
+["希望 Hope","不要失去期待，因為美好的事情可能正在路上。","Never lose hope. Something beautiful may be on its way.","好事值得等待。"],
+["希望 Hope","未來不必全部確定，只要知道自己想往哪裡走。","You don't need every answer. Just know the direction you want to go.","放心探索未知。"],
+["希望 Hope","願你所期待的，都能在最適合的時候悄悄實現。","May what you hope for come true at just the right time.","保持希望，也保持行動。"],
+["希望 Hope","把今天過好，就是送給未來最好的禮物。","Living today well is the best gift you can give your future self.","專注當下。"],
+["愛與感謝 Love","願你被溫柔以待，也永遠記得溫柔對待自己。","May you be treated with kindness, and always be kind to yourself.","你也值得被好好照顧。"],
+["愛與感謝 Love","謝謝那個努力生活、從未輕易放棄的自己。","Thank yourself for trying, growing, and never giving up.","給自己一個擁抱。"],
+["愛與感謝 Love","願你身邊有懂你的人，也有陪你笑的人。","May you be surrounded by people who understand you and make you smile.","珍惜真心相伴的人。"],
+["愛與感謝 Love","愛不只來自別人，也來自你給自己的每一份善待。","Love comes not only from others, but also from how you treat yourself.","好好愛自己。"],
+["愛與感謝 Love","願每一份善意都能被看見，每一份真心都不被辜負。","May every kindness be seen and every sincere heart be cherished.","繼續保有你的善良。"],
+["愛與感謝 Love","有些相遇是禮物，願你永遠記得被愛的感覺。","Some encounters are gifts. May you always remember what it feels like to be loved.","感謝生命中的美好相遇。"],
+["愛與感謝 Love","願你有勇氣說愛，也有能力接受愛。","May you have the courage to give love and the grace to receive it.","讓愛在生活中流動。"],
+["愛與感謝 Love","你不必做很多才能值得被愛，你本來就值得。","You don't have to do more to deserve love. You already do.","記住自己的價值。"],
+["奇蹟 Miracles","願今年的最後一個驚喜，是明年美好的開始。","May the last surprise of this year be the beautiful beginning of the next.","期待生活的小奇蹟。"],
+["奇蹟 Miracles","願你走過的每一段路，都有意想不到的收穫。","May every path you take bring unexpected blessings.","相信旅程的意義。"],
+["奇蹟 Miracles","當你願意相信美好，世界也會多一點美好。","When you believe in goodness, you make the world a little brighter.","成為帶來光的人。"],
+["奇蹟 Miracles","願幸運悄悄降臨，讓努力開出美麗的花。","May good fortune find you and your efforts blossom beautifully.","願好運與你同行。"],
+["奇蹟 Miracles","生活最美的地方，就是永遠有新的驚喜。","The beauty of life is that there is always something new to discover.","保持一顆期待的心。"],
+["奇蹟 Miracles","願你所走的每一步，都比想像中更接近幸福。","May every step bring you closer to a happiness beyond your imagination.","美好的事正在發生。"]
+];
+let last=-1, draws=0;
+function draw(){
+ let n=Math.floor(Math.random()*cards.length);
+ if(n===last)n=(n+1+Math.floor(Math.random()*(cards.length-1)))%cards.length;
+ last=n;draws++;
+ const c=cards[n];
+ document.getElementById('number').textContent=`NO. ${String(n+1).padStart(2,'0')}  /  50`;
+ document.getElementById('category').textContent=c[0];
+ document.getElementById('zh').textContent=c[1];
+ document.getElementById('en').textContent=c[2];
+ document.getElementById('reminder').textContent='✧ '+c[3];
+ document.getElementById('count').textContent=`已抽取 ${draws} 次 · 共 50 張祝福`;
+}
+</script>
+</body>
+</html>
